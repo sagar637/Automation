@@ -1,17 +1,18 @@
 // @ts-check
 import { test, expect } from '@playwright/test';
+import { urls } from '../urls/urls';
+import { Loginpage, } from '../pages/login';
 
 
 test('Sauce Demo Automation Testing ', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
-  await expect(page).toHaveTitle("Swag Labs");
-  await page.locator('#user-name').fill('standard_user');
-  await page.locator('#password').fill('secret_sauce');
-  await page.locator('#login-button').click();
 
+const loginPage = new Loginpage(page);
+
+await loginPage.gotologinpage(urls.Loginpage);
+await loginPage.Login()
 
   // verify its navigating
-  await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html')
+  await expect(page).toHaveURL(urls.Inventorypage)
 
   // dropdown selection and filter
 
@@ -30,10 +31,10 @@ test('Sauce Demo Automation Testing ', async ({ page }) => {
 
   await page.locator('[ data-test="shopping-cart-link"]').click();
 
-  await expect(page).toHaveURL("https://www.saucedemo.com/cart.html");
+  await expect(page).toHaveURL(urls.Cartpage);
   await page.locator('#checkout').click();
 
-  await expect(page).toHaveURL("https://www.saucedemo.com/checkout-step-one.html");
+  await expect(page).toHaveURL(urls.Checkoutpage);
 
 
   await page.locator('#first-name').fill("Sagar");
@@ -42,13 +43,13 @@ test('Sauce Demo Automation Testing ', async ({ page }) => {
 
   await page.locator("#continue").click();
 
-  await expect(page).toHaveURL("https://www.saucedemo.com/checkout-step-two.html")
+  await expect(page).toHaveURL(urls.Paymentpage)
 
 
   await page.locator("#finish").click();
 
 
-  await expect(page).toHaveURL("https://www.saucedemo.com/checkout-complete.html");
+  await expect(page).toHaveURL(urls.Completepage);
 
 
   await page.locator("#back-to-products").click()
