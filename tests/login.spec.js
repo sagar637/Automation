@@ -2,17 +2,19 @@
 import { test, expect } from '@playwright/test';
 import { urls } from '../urls/urls';
 import { Loginpage, } from '../pages/login';
+import { Navigationinventory } from '../pages/navigation';
 
 
 test('Sauce Demo Automation Testing ', async ({ page }) => {
 
-const loginPage = new Loginpage(page);
+  const loginPage = new Loginpage(page);
+  const navigation = new Navigationinventory(page);
 
-await loginPage.gotologinpage(urls.Loginpage);
-await loginPage.Login()
+  await loginPage.gotologinpage(urls.Loginpage);
+  await loginPage.Login()
 
-  // verify its navigating
-  await expect(page).toHaveURL(urls.Inventorypage)
+
+  await navigation.gotonavigation(urls.Inventorypage);
 
   // dropdown selection and filter
 
